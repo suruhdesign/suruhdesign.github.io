@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#9E5048" />
+  <meta name="description" content="Aplikasi Mobile Resmi Gimi Hijab Cirebon — Be Beauty, Stay Syar'i. Katalog hijab & dress, lokasi butik Google Maps, daftar reseller, dan media sosial resmi." />
+  <title>Gimi Hijab — Be Beauty, Stay Syar'i</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" href="./icons/icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="./icons/icon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top App Bar -->
+    <header class="app-header">
+      <div class="brand-row">
+        <div class="brand-mark" aria-hidden="true">G</div>
+        <div class="brand-text">
+          <h1>Gimi Hijab</h1>
+          <p>Be Beauty, Stay Syar'i</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button id="fontToggleBtn" class="pill-btn" type="button" aria-label="Ubah ukuran tulisan">
+          <span class="pill-icon">Aa</span>
+          <span id="fontToggleLabel">Besar</span>
+        </button>
+        <button id="cartOpenBtn" class="cart-btn" type="button" aria-label="Buka keranjang belanja">
+          <span aria-hidden="true">🛒</span>
+          <span id="cartBadge" class="cart-badge hidden">0</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Scrollable Content -->
+    <main class="app-main" id="appMain">
+      <!-- TAB 1: BERANDA -->
+      <section class="tab-panel active" id="tab-beranda" aria-label="Beranda">
+        <div class="hero-card">
+          <img src="./assets/hero-boutique.jpg" alt="Koleksi Butik Gimi Hijab" class="hero-img" />
+          <div class="hero-overlay">
+            <span class="hero-chip">Butik Syar'i Cirebon • Rating 4.9 ★</span>
+            <h2>Tampil Anggun &amp; Nyaman Setiap Hari</h2>
+            <p>Katalog lengkap, pesan mudah via WhatsApp, atau langsung ke toko resmi kami.</p>
+            <div class="hero-btns">
+              <button class="btn btn-primary" type="button" data-goto="katalog">Lihat Katalog</button>
+              <a class="btn btn-light" href="https://wa.me/6281915152001?text=Assalamu'alaikum%20Admin%20Gimi%20Hijab,%20saya%20ingin%20tanya%20produk." target="_blank" rel="noopener">Chat Admin WA</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Menu Cepat -->
+        <div class="section-block">
+          <h3 class="section-title">Menu Cepat</h3>
+          <div class="quick-grid">
+            <button class="quick-card" type="button" data-goto="katalog">
+              <span class="quick-icon" aria-hidden="true">🛍️</span>
+              <strong>Katalog Produk</strong>
+              <span>Dress, Bergo, Scarf</span>
+            </button>
+            <button class="quick-card" type="button" data-goto="butik">
+              <span class="quick-icon" aria-hidden="true">📍</span>
+              <strong>Lokasi Butik</strong>
+              <span>Google Maps Cirebon</span>
+            </button>
+            <button class="quick-card" type="button" data-goto="reseller">
+              <span class="quick-icon" aria-hidden="true">🤝</span>
+              <strong>Daftar Reseller</strong>
+              <span>Mulai Rp 45.000</span>
+            </button>
+            <button class="quick-card" type="button" data-goto="butik" data-scroll="sosmedSection">
+              <span class="quick-icon" aria-hidden="true">📱</span>
+              <strong>Semua Sosmed</strong>
+              <span>IG, TikTok, YouTube</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Rekomendasi Cepat (Kuis Mini 2 Klik) -->
+        <div class="section-block">
+          <div class="quiz-card" id="outfitQuizCard">
+            <div class="quiz-head">
+              <span class="badge-soft">✨ Bantu Pilih Produk</span>
+              <h3>Bingung Pilih yang Mana?</h3>
+              <p>Jawab 2 pertanyaan singkat, kami pilihkan yang paling pas untuk Anda.</p>
+            </div>
+            <div id="quizBody"></div>
+          </div>
+        </div>
+
+        <!-- Produk Pilihan -->
+        <div class="section-block">
+          <div class="section-header-row">
+            <h3 class="section-title">Produk Pilihan</h3>
+            <button class="link-btn" type="button" data-goto="katalog">Lihat Semua →</button>
+          </div>
+          <div class="product-grid" id="homeFeaturedGrid"></div>
+        </div>
+
+        <!-- Belanja di Marketplace -->
+        <div class="section-block">
+          <h3 class="section-title">Toko Online Resmi</h3>
+          <p class="section-sub">Belanja aman 100% original di marketplace favorit Anda:</p>
+          <div class="marketplace-grid" id="homeMarketplaceGrid"></div>
+        </div>
+
+        <!-- Install PWA Banner (muncul jika didukung browser) -->
+        <div class="install-banner hidden" id="installBanner">
+          <div>
+            <strong>Pasang di Layar HP</strong>
+            <p>Buka Gimi Hijab lebih cepat seperti aplikasi biasa, tanpa perlu Play Store.</p>
+          </div>
+          <button id="installBtn" class="btn btn-primary" type="button">Pasang</button>
+        </div>
+      </section>
+
+      <!-- TAB 2: KATALOG -->
+      <section class="tab-panel" id="tab-katalog" aria-label="Katalog Produk">
+        <div class="search-box">
+          <span class="search-icon" aria-hidden="true">🔍</span>
+          <input
+            type="search"
+            id="searchInput"
+            placeholder="Cari dress, bergo, sarimbit, parfum..."
+            autocomplete="off"
+            aria-label="Cari produk Gimi Hijab"
+          />
+          <button id="clearSearchBtn" class="clear-btn hidden" type="button" aria-label="Hapus pencarian">✕</button>
+        </div>
+
+        <div class="chip-scroll" id="categoryChips" role="tablist" aria-label="Kategori Produk"></div>
+
+        <div class="catalog-meta">
+          <span id="catalogCount">Menampilkan semua produk</span>
+        </div>
+
+        <div class="product-grid" id="catalogGrid"></div>
+
+        <div class="empty-state hidden" id="emptyCatalog">
+          <p class="empty-emoji">🧕</p>
+          <h4>Produk tidak ditemukan</h4>
+          <p>Coba kata kunci lain atau pilih kategori "Semua".</p>
+          <button id="resetFilterBtn" class="btn btn-primary" type="button">Tampilkan Semua</button>
+        </div>
+      </section>
+
+      <!-- TAB 3: RESELLER / MITRA -->
+      <section class="tab-panel" id="tab-reseller" aria-label="Info dan Pendaftaran Reseller">
+        <div class="info-banner">
+          <span class="badge-soft">Kemitraan Resmi Gimi Hijab</span>
+          <h2>Gabung Jadi Reseller &amp; Mitra Gimi Hijab</h2>
+          <p>Peluang usaha fashion muslimah syar'i dari rumah. Mudah dijalankan oleh ibu rumah tangga, mahasiswi, maupun pemilik butik.</p>
+        </div>
+
+        <div class="section-block">
+          <h3 class="section-title">Pilihan Paket Kemitraan</h3>
+          <div class="package-list" id="resellerPackages"></div>
+        </div>
+
+        <div class="section-block">
+          <div class="form-card">
+            <h3 class="section-title">Formulir Daftar Cepat</h3>
+            <p class="section-sub">Isi data singkat di bawah, lalu klik tombol hijau untuk langsung terhubung ke Admin WhatsApp Gimi Hijab.</p>
+
+            <form id="resellerForm" novalidate>
+              <div class="form-group">
+                <label for="resNama">Nama Lengkap</label>
+                <input type="text" id="resNama" placeholder="Contoh: Ibu Siti Aminah" required />
+              </div>
+
+              <div class="form-group">
+                <label for="resKota">Kota / Domisili</label>
+                <input type="text" id="resKota" placeholder="Contoh: Cirebon / Bandung" required />
+              </div>
+
+              <div class="form-group">
+                <label for="resPaket">Pilih Paket</label>
+                <select id="resPaket">
+                  <option value="Paket Starter Reseller (Rp 45.000)">Paket Starter Reseller (Rp 45.000)</option>
+                  <option value="Paket Reseller Reguler (Rp 150.000)">Paket Reseller Reguler (Rp 150.000)</option>
+                  <option value="Paket Mitra / Agen Resmi (Rp 300.000)">Paket Mitra / Agen Resmi (Rp 300.000)</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="resCatatan">Pertanyaan / Catatan (Opsional)</label>
+                <textarea id="resCatatan" rows="2" placeholder="Misal: ingin tanya cara dropship"></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-wa btn-full">
+                💬 Kirim Pendaftaran via WhatsApp
+              </button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: BUTIK & SOSMED -->
+      <section class="tab-panel" id="tab-butik" aria-label="Lokasi Butik dan Media Sosial">
+        <!-- Lokasi Google Maps -->
+        <div class="section-block">
+          <div class="store-card">
+            <div class="store-head">
+              <div>
+                <div class="store-badges-row">
+                  <span class="badge-soft">Toko Offline Resmi</span>
+                  <span id="storeStatusBadge" class="status-badge"></span>
+                </div>
+                <h2 id="storeName">Gimi Hijab (Gimi Butik)</h2>
+              </div>
+              <div class="rating-pill">
+                <span>★ 4.9</span>
+                <small>93 ulasan</small>
+              </div>
+            </div>
+
+            <div class="map-frame-wrap">
+              <iframe
+                id="gmapsEmbed"
+                title="Peta Lokasi Gimi Hijab Cirebon"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                allowfullscreen
+              ></iframe>
+            </div>
+
+            <div class="store-details">
+              <div class="detail-row">
+                <span class="detail-icon">📍</span>
+                <div>
+                  <strong>Alamat Lengkap</strong>
+                  <p id="storeAddress"></p>
+                </div>
+              </div>
+              <div class="detail-row">
+                <span class="detail-icon">🕒</span>
+                <div>
+                  <strong>Jam Operasional</strong>
+                  <p id="storeHours"></p>
+                </div>
+              </div>
+              <div class="detail-row">
+                <span class="detail-icon">📞</span>
+                <div>
+                  <strong>Kontak Butik &amp; Admin</strong>
+                  <p>Telepon Butik: 0819-3008-4889<br />WA Order: +62 819-1515-2001</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="store-actions">
+              <a id="btnOpenMaps" class="btn btn-primary btn-full" target="_blank" rel="noopener">
+                🗺️ Buka Rute Google Maps
+              </a>
+              <div class="btn-row-2">
+                <button id="btnCopyAddress" class="btn btn-outline" type="button">📋 Salin Alamat</button>
+                <a id="btnWaStore" class="btn btn-wa" target="_blank" rel="noopener">💬 WhatsApp</a>
+              </div>
+              <a id="btnCallStore" class="btn btn-outline btn-full">📞 Telepon Butik (0819-3008-4889)</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Online Shop Resmi -->
+        <div class="section-block">
+          <h3 class="section-title">Online Shop Resmi</h3>
+          <div class="marketplace-grid" id="butikMarketplaceGrid"></div>
+        </div>
+
+        <!-- Semua Media Sosial -->
+        <div class="section-block" id="sosmedSection">
+          <h3 class="section-title">Semua Media Sosial Resmi</h3>
+          <p class="section-sub">Ikuti akun resmi Gimi Hijab untuk update koleksi baru, tutorial hijab, dan promo live:</p>
+          <div class="social-list" id="socialList"></div>
+        </div>
+
+        <footer class="app-footer">
+          <p><strong>Gimi Hijab</strong> — Be Beauty, Stay Syar'i</p>
+          <p>Website: <a href="https://gimihijab.com/" target="_blank" rel="noopener">gimihijab.com</a> • Email: gimihijab.ads@gmail.com</p>
+        </footer>
+      </section>
+    </main>
+
+    <!-- Bottom Navigation Bar (4 Tab Jelas & Besar) -->
+    <nav class="bottom-nav" aria-label="Menu Utama">
+      <button class="nav-item active" type="button" data-tab="beranda" aria-current="page">
+        <span class="nav-icon" aria-hidden="true">🏠</span>
+        <span class="nav-label">Beranda</span>
+      </button>
+      <button class="nav-item" type="button" data-tab="katalog">
+        <span class="nav-icon" aria-hidden="true">🛍️</span>
+        <span class="nav-label">Katalog</span>
+      </button>
+      <button class="nav-item" type="button" data-tab="reseller">
+        <span class="nav-icon" aria-hidden="true">🤝</span>
+        <span class="nav-label">Reseller</span>
+      </button>
+      <button class="nav-item" type="button" data-tab="butik">
+        <span class="nav-icon" aria-hidden="true">📍</span>
+        <span class="nav-label">Butik &amp; Sosmed</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Product Detail Bottom Sheet Modal -->
+  <div class="modal-backdrop hidden" id="productModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-sheet">
+      <div class="modal-handle" aria-hidden="true"></div>
+      <button id="closeModalBtn" class="modal-close" type="button" aria-label="Tutup detail produk">✕</button>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Cart Bottom Sheet Modal -->
+  <div class="modal-backdrop hidden" id="cartModal" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+    <div class="modal-sheet">
+      <div class="modal-handle" aria-hidden="true"></div>
+      <button id="closeCartBtn" class="modal-close" type="button" aria-label="Tutup keranjang">✕</button>
+      <div class="modal-body" id="cartBody"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

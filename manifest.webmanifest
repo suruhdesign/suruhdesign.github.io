@@ -1,0 +1,35 @@
+{
+  "id": "/",
+  "name": "Gimi Hijab — Be Beauty, Stay Syar'i",
+  "short_name": "Gimi Hijab",
+  "description": "Aplikasi Mobile Resmi Gimi Hijab Cirebon — Be Beauty, Stay Syar'i. Katalog hijab & dress, lokasi butik Google Maps, daftar reseller, dan media sosial resmi.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait",
+  "theme_color": "#E8567F",
+  "background_color": "#FFFFFF",
+  "lang": "id",
+  "categories": ["shopping", "lifestyle"],
+  "icons": [
+    {
+      "src": "/gimi-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/gimi-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/gimi-icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
